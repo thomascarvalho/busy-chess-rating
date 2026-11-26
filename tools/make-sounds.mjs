@@ -47,5 +47,6 @@ mkdirSync(OUT, { recursive: true });
 // The rating went up: a quick rising arpeggio that lands on a held high note.
 write("up.snd", [tone(523, 0.09), tone(659, 0.09), tone(784, 0.09), tone(1047, 0.3)]);
 
-// The rating went down: three slow falling notes, the last one drawn out.
-write("down.snd", [tone(392, 0.22), silence(0.04), tone(370, 0.22), silence(0.04), tone(349, 0.5)]);
+// The rating went down: three slow falling notes, the last one drawn out. An octave higher than
+// the classic sad trombone: the bar's small speaker barely plays anything under 400 Hz.
+write("down.snd", [tone(784, 0.22), silence(0.04), tone(740, 0.22), silence(0.04), tone(698, 0.5)]);
