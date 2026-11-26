@@ -13,10 +13,10 @@ These are screen captures taken from the bar, redrawn as LED dots for the front 
 ## Getting started
 
 1. [Install the app](#installation) on your bar.
-2. Open the bar's web interface at its address (`http://10.0.4.20` over USB), find Chess Rating among the apps, and enter your **Username**. Pick the **Site** too if you play on Chess.com. The username can only be typed there: the bar's own Setup menu shows *Set up via http://…* for it.
+2. Open the bar's web interface at its address (`http://10.0.4.20` over USB), find Chess Rating among the apps, and enter your **Username**. Pick the **Site** too if you play on Lichess. The username can only be typed there: the bar's own Setup menu shows *Set up via http://…* for it.
 3. Launch Chess Rating from the bar's Apps menu. Your rating shows up within a few seconds.
 
-Until you set a username, the app shows the Lichess blitz rating of `DrNykterstein`, Magnus Carlsen's account.
+Until you set a username, the app shows the Chess.com blitz rating of `hikaru`, Hikaru Nakamura's account.
 
 ## What it shows
 
@@ -53,8 +53,8 @@ The site, the time control and the switches can be changed on the bar (Apps, Che
 
 | Setting | Values | Default | Purpose |
 | --- | --- | --- | --- |
-| Site | Lichess, Chess.com | Lichess | where you play |
-| Username | your username on that site | `DrNykterstein` | letters, digits, `_` and `-` |
+| Site | Chess.com, Lichess | Chess.com | where you play |
+| Username | your username on that site | `hikaru` | letters, digits, `_` and `-` |
 | Time control | Bullet, Blitz, Rapid, Classical, Daily | Blitz | the rating shown first; Chess.com has no Classical |
 | Show username | on/off | on | the username on the front's top line |
 | Show site | on/off | off | the site on the front's top line, in place of the time control |
@@ -80,13 +80,13 @@ No build needed. Download `com.thomascarvalho.chessrating-<version>.tgz` from th
 With the official CLI (needs Node 20 or later):
 
 ```sh
-npx -p @busy-app/cli busy-cli app install com.thomascarvalho.chessrating-0.1.0.tgz
+npx -p @busy-app/cli busy-cli app install com.thomascarvalho.chessrating-0.1.1.tgz
 ```
 
 Or with nothing but curl, in two requests; the second takes the `install_key` the first one answers with:
 
 ```sh
-curl -X POST 'http://10.0.4.20/api/apps/stage' --data-binary '@com.thomascarvalho.chessrating-0.1.0.tgz'
+curl -X POST 'http://10.0.4.20/api/apps/stage' --data-binary '@com.thomascarvalho.chessrating-0.1.1.tgz'
 curl -X POST 'http://10.0.4.20/api/apps/install?install_key=<install_key>'
 ```
 
@@ -134,7 +134,7 @@ pnpm app:uninstall  # removes it (settings are kept)
 | `tools/` | scripts that generate the sounds, the icons and `docs/screens.svg` |
 | `test/` | unit tests for everything above except `main.ts` and `device.ts` |
 
-A tag that matches the version in `src/appmeta/manifest.json` (`0.1.0`) builds the package and attaches it to a GitHub release.
+A tag that matches the version in `src/appmeta/manifest.json` (`0.1.1`) builds the package and attaches it to a GitHub release.
 
 ## License
 

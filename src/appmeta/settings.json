@@ -6,7 +6,7 @@
       "type": "enum",
       "label": "Site",
       "description": "Where you play.",
-      "default": "lichess",
+      "default": "chesscom",
       "options": [
         {
           "value": "lichess",
@@ -22,7 +22,7 @@
       "type": "string",
       "label": "Username",
       "description": "Your username on that site.",
-      "default": "DrNykterstein",
+      "default": "hikaru",
       "min_length": 1,
       "max_length": 30
     },

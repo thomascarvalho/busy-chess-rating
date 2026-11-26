@@ -19,8 +19,8 @@ export interface Settings {
 
 /** Mirrors the "default" of every field in appmeta/settings.json; used when the device has no settings to give. */
 export const DEFAULTS: Settings = {
-  site: "lichess",
-  username: "DrNykterstein",
+  site: "chesscom",
+  username: "hikaru",
   control: "blitz",
   showName: true,
   showSite: false,
