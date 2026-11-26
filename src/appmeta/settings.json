@@ -1,0 +1,43 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "site": {
+      "type": "enum",
+      "label": "Site",
+      "description": "Where you play.",
+      "default": "lichess",
+      "options": [
+        { "value": "lichess", "label": "Lichess" },
+        { "value": "chesscom", "label": "Chess.com" }
+      ]
+    },
+    "username": {
+      "type": "string",
+      "label": "Username",
+      "description": "Your username on that site.",
+      "default": "DrNykterstein",
+      "min_length": 1,
+      "max_length": 30
+    },
+    "control": {
+      "type": "enum",
+      "label": "Time control",
+      "description": "The rating shown first. The wheel switches to the others.",
+      "default": "blitz",
+      "options": [
+        { "value": "bullet", "label": "Bullet" },
+        { "value": "blitz", "label": "Blitz" },
+        { "value": "rapid", "label": "Rapid" },
+        { "value": "classical", "label": "Classical" },
+        { "value": "daily", "label": "Daily" }
+      ]
+    },
+    "sound": {
+      "type": "boolean",
+      "label": "Sound",
+      "description": "A jingle when your rating goes up, a sad one when it goes down.",
+      "default": true
+    }
+  }
+}
