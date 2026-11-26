@@ -145,7 +145,6 @@ function received(fresh: Profile): void {
   failures = 0;
 
   const { seen, moved } = compare(remembered.seen, fresh);
-  const before = remembered.seen;
   remembered = { ...remembered, seen };
 
   // A game was played: show the time control it was played at, and count to its new rating.
@@ -153,7 +152,8 @@ function received(fresh: Profile): void {
   if (changed !== undefined) {
     control = changed;
     const delta = moved[changed]!;
-    startCount(before[changed]!.rating, seen[changed]!.rating);
+    const to = seen[changed]!.rating;
+    startCount(to - delta, to);
     play(delta > 0 ? "sounds/up.snd" : "sounds/down.snd");
   } else if (fresh.perfs[control] === undefined) {
     // Opening on a time control the player never played: go to one they did.

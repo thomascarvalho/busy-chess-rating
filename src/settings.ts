@@ -23,7 +23,7 @@ export const DEFAULTS: Settings = {
   username: "DrNykterstein",
   control: "blitz",
   showName: true,
-  showSite: true,
+  showSite: false,
   sound: true,
 };
 

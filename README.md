@@ -8,13 +8,13 @@ App id: `com.thomascarvalho.chessrating`. It needs a bar with HTTP API 27.12.0 o
 
 | Front | Back |
 | --- | --- |
-| ![The front display after a won game: hikaru and CHESS.COM on top, the knight, 3450 and +8 in green under them](screenshots/gain-front.png) | ![The back display: the username, the site, the time control, the rating, the change, the best rating and the record](screenshots/gain-back.png) |
+| ![The front display after a won game: hikaru and BLITZ on top, the knight, 3450 and +8 in green under them](screenshots/gain-front.png) | ![The back display: the username, the site, the time control, the rating, the change, the best rating and the record](screenshots/gain-back.png) |
 
 The captures are taken from the bar, at its native resolution.
 
 ## What it shows
 
-- **Front:** your username and the site on a small top line, then a knight, your rating at the chosen time control and how it moved after your last game: `+8` in green, `-12` in red, or the time control's name when there is no change to show. A username too long for the line is cut with `..`. Hide the username, the site or both in the settings; with both hidden, the rating takes the whole height again, with the time control above its change. When a rating moves, the app switches to that time control, counts from the old rating to the new one and plays a jingle, rising for a win, falling for a loss.
+- **Front:** your username on a small top line, with the time control on its right, then a knight, your rating at the chosen time control and how it moved after your last game: `+8` in green, `-12` in red, A username too long for the line is cut with `..`. The site can be shown on that line too, in place of the time control, which then moves next to the rating when there is no change to show. With the username and the site both hidden, the rating takes the whole height again, with the time control above its change. When a rating moves, the app switches to that time control, counts from the old rating to the new one and plays a jingle, rising for a win, falling for a loss.
 - **Back:** your username and the site, the time control, the rating and its last change, and what the site says about it: best rating and wins, draws and losses on Chess.com, games played on Lichess.
 - A `?` after a rating is Lichess saying it is provisional: Lichess adds it when the rating is not reliable yet, because of too few games or a long break, and shows it on its own site the same way.
 - `NO USER` means the site has no such username, or it cannot be a username; the back says which. `OFFLINE` means the last request failed; the app keeps trying, less and less often, and keeps the last rating on screen, dimmed.
@@ -37,7 +37,7 @@ Set them from the BUSY app; they are read when the app starts.
 | Username | your username on that site | `DrNykterstein` | |
 | Time control | Bullet, Blitz, Rapid, Classical, Daily | Blitz | the one shown first; Chess.com has no Classical |
 | Show username | on/off | on | on the front's top line |
-| Show site | on/off | on | on the front's top line; when it is off, the time control takes its place |
+| Show site | on/off | off | on the front's top line; when it is off, the time control takes its place |
 | Sound | on/off | on | the jingles after a rated game |
 
 The change after a game is worked out on the bar, from the last rating it saw: the first time the app sees an account, it has no change to show yet. It remembers the ratings between launches, for one account at a time.

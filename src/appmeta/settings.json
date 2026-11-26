@@ -64,7 +64,7 @@
       "type": "boolean",
       "label": "Show site",
       "description": "Lichess or Chess.com above the rating on the front.",
-      "default": true
+      "default": false
     },
     "sound": {
       "type": "boolean",
