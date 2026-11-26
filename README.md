@@ -4,7 +4,7 @@ Your Chess.com or Lichess rating on the BUSY Bar, in big digits. After every rat
 
 The app runs entirely on the bar (on-device JavaScript, written in TypeScript). It reads your public profile straight from the site every three minutes: no account, no API key, no computer.
 
-App id: `com.thomascarvalho.chessrating`. It needs a bar with HTTP API 27.12.0 or later, and was developed and tested on firmware 1.4.1 (HTTP API 27.15.0).
+App id: `com.thomascarvalho.chessrating`. It needs a bar with HTTP API 27.12.0 or later, was developed and tested on firmware 1.4.1 (HTTP API 27.15.0), and tested again on firmware 1.5.1 (HTTP API 27.16.0).
 
 ![The front display after a win and after a loss, with a provisional Lichess rating and with the site shown, and the back display after a win and after a loss](docs/screens.svg)
 
