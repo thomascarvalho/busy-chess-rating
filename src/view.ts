@@ -29,6 +29,10 @@ export interface View {
   delta: number | undefined;
   /** Whether the rating is still counting towards its new value. */
   counting: boolean;
+  /** The username on the front's top line. */
+  showName: boolean;
+  /** The site on the front's top line. */
+  showSite: boolean;
 }
 
 export const COLORS = {
@@ -54,11 +58,44 @@ const CONTROL_NAME: Record<Control, string> = {
 
 // --- The LED front, 72×16
 
-const FRONT = { width: 72, right: 71 };
-const KNIGHT = { path: "appmeta/icon_front_8x8.png", x: 1, y: 4 };
-const RATING = { x: 12, y: 8 };
-const LABEL = { y: 4 };
-const DELTA = { y: 11 };
+const FRONT = { width: 72, left: 1, right: 71 };
+const KNIGHT = { path: "appmeta/icon_front_8x8.png", x: 1 };
+const RATING_X = 12;
+
+/** One line: the knight and the rating centred, the time control above the change on the right. */
+const SINGLE = { knightY: 4, ratingY: 8, labelY: 4, deltaY: 11 };
+/** Two lines: the username and the site on top, the rating and the change under them. */
+const DOUBLE = { topY: 2, knightY: 8, ratingY: 11 };
+
+/**
+ * How wide each character is in the `tiny` font, in pixels, measured on the bar (firmware 1.4.1).
+ * Every character is followed by one blank column. Characters a username cannot hold are not listed.
+ */
+const TINY_WIDTHS: Record<string, number> = {
+  ...Object.fromEntries([..."ABCDEFGHIJLPRSTXabcdehknopqstuvxyz0123456789_-"].map((ch) => [ch, 3])),
+  ...Object.fromEntries([..."KNOQUZ"].map((ch) => [ch, 4])),
+  ...Object.fromEntries([..."MVWYmw"].map((ch) => [ch, 5])),
+  f: 2,
+  g: 2,
+  r: 2,
+  i: 1,
+  j: 1,
+  l: 1,
+  ".": 1,
+};
+/** For a character missing from the table: as wide as the widest. */
+const TINY_WIDEST = 5;
+
+/** Space kept between the username and what sits to its right. */
+const TOP_GAP = 4;
+
+/** How many pixels `value` takes in the `tiny` font. */
+export function tinyWidth(value: string): number {
+  if (value === "") return 0;
+  let width = -1;
+  for (const ch of value) width += (TINY_WIDTHS[ch] ?? TINY_WIDEST) + 1;
+  return width;
+}
 
 // --- The greyscale back, 160×80; the system keeps its status icons in a column on the right edge
 
@@ -111,22 +148,71 @@ function headline(view: View): { value: string; color: string } {
   return { value, color: view.status === "offline" ? COLORS.dim : COLORS.plain };
 }
 
+/** Cuts `name` to fit in `room` pixels of the `tiny` font, marking the cut with "..". */
+export function fit(name: string, room: number): string {
+  if (tinyWidth(name) <= room) return name;
+
+  for (let length = name.length - 1; length > 0; length--) {
+    const cut = `${name.slice(0, length)}..`;
+    if (tinyWidth(cut) <= room) return cut;
+  }
+  return "";
+}
+
 function front(view: View): DisplayElement[] {
+  return view.showName || view.showSite ? frontDouble(view) : frontSingle(view);
+}
+
+function frontSingle(view: View): DisplayElement[] {
   const line = headline(view);
   const elements: DisplayElement[] = [
-    picture("front", "knight", KNIGHT.path, KNIGHT.x, KNIGHT.y),
-    text("front", "rating", line.value, "bold", line.color, RATING.x, RATING.y, "mid_left"),
+    picture("front", "knight", KNIGHT.path, KNIGHT.x, SINGLE.knightY),
+    text("front", "rating", line.value, "bold", line.color, RATING_X, SINGLE.ratingY, "mid_left"),
   ];
 
   // The words that replace a rating take the whole width; a rating leaves room for its label and its change.
   if (line.value.length <= 5) {
     const delta = formatDelta(view.perf === undefined ? undefined : view.delta);
     // Alone, the label sits on the middle line; with a change under it, both share the height.
-    const labelY = delta === "" ? RATING.y : LABEL.y;
+    const labelY = delta === "" ? SINGLE.ratingY : SINGLE.labelY;
     elements.push(text("front", "label", CONTROL_NAME[view.control], "tiny", COLORS.dim, FRONT.right, labelY, "mid_right"));
 
     if (delta !== "") {
-      elements.push(text("front", "delta", delta, "small", trendColor(view.delta), FRONT.right, DELTA.y, "mid_right"));
+      elements.push(text("front", "delta", delta, "small", trendColor(view.delta), FRONT.right, SINGLE.deltaY, "mid_right"));
+    }
+  }
+
+  return elements;
+}
+
+/**
+ * The top line has the username on the left and, on the right, the site, or the time control when
+ * the site is hidden. The bottom line has the rating and, on the right, its change, or the time
+ * control when the site took its place on top and there is no change to show.
+ */
+function frontDouble(view: View): DisplayElement[] {
+  const line = headline(view);
+  const label = CONTROL_NAME[view.control];
+  const topRight = view.showSite ? SITE_NAME[view.site] : label;
+
+  const elements: DisplayElement[] = [
+    picture("front", "knight", KNIGHT.path, KNIGHT.x, DOUBLE.knightY),
+    text("front", "rating", line.value, "bold", line.color, RATING_X, DOUBLE.ratingY, "mid_left"),
+    text("front", "top_right", topRight, "tiny", COLORS.dim, FRONT.right, DOUBLE.topY, "mid_right"),
+  ];
+
+  if (view.showName) {
+    const room = FRONT.right - FRONT.left - tinyWidth(topRight) - TOP_GAP;
+    const name = fit(view.username, room);
+    if (name !== "") elements.push(text("front", "name", name, "tiny", COLORS.plain, FRONT.left, DOUBLE.topY, "mid_left"));
+  }
+
+  if (line.value.length <= 5) {
+    const delta = formatDelta(view.perf === undefined ? undefined : view.delta);
+    if (delta !== "") {
+      elements.push(text("front", "delta", delta, "small", trendColor(view.delta), FRONT.right, DOUBLE.ratingY, "mid_right"));
+    } else if (view.showSite) {
+      elements.push(text("front", "label", label, "tiny", COLORS.dim, FRONT.right, DOUBLE.ratingY, "mid_right"));
     }
   }
 
@@ -195,4 +281,3 @@ export function frame(view: View): DisplayElement[] {
   return [...front(view), ...back(view)];
 }
 
-export { FRONT as FRONT_SIZE, BACK as BACK_EDGES };

@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "version": 1,
+  "version": 2,
   "fields": {
     "site": {
       "type": "enum",
@@ -8,8 +8,14 @@
       "description": "Where you play.",
       "default": "lichess",
       "options": [
-        { "value": "lichess", "label": "Lichess" },
-        { "value": "chesscom", "label": "Chess.com" }
+        {
+          "value": "lichess",
+          "label": "Lichess"
+        },
+        {
+          "value": "chesscom",
+          "label": "Chess.com"
+        }
       ]
     },
     "username": {
@@ -26,12 +32,39 @@
       "description": "The rating shown first. The wheel switches to the others.",
       "default": "blitz",
       "options": [
-        { "value": "bullet", "label": "Bullet" },
-        { "value": "blitz", "label": "Blitz" },
-        { "value": "rapid", "label": "Rapid" },
-        { "value": "classical", "label": "Classical" },
-        { "value": "daily", "label": "Daily" }
+        {
+          "value": "bullet",
+          "label": "Bullet"
+        },
+        {
+          "value": "blitz",
+          "label": "Blitz"
+        },
+        {
+          "value": "rapid",
+          "label": "Rapid"
+        },
+        {
+          "value": "classical",
+          "label": "Classical"
+        },
+        {
+          "value": "daily",
+          "label": "Daily"
+        }
       ]
+    },
+    "show_name": {
+      "type": "boolean",
+      "label": "Show username",
+      "description": "Your username above the rating on the front.",
+      "default": true
+    },
+    "show_site": {
+      "type": "boolean",
+      "label": "Show site",
+      "description": "Lichess or Chess.com above the rating on the front.",
+      "default": true
     },
     "sound": {
       "type": "boolean",

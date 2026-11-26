@@ -3,13 +3,17 @@
 import { CONTROLS, type Control, type Site } from "./sources.ts";
 
 /** Must match "version" in appmeta/settings.json. */
-export const SETTINGS_VERSION = 1;
+export const SETTINGS_VERSION = 2;
 
 export interface Settings {
   site: Site;
   username: string;
   /** The time control the app opens on. */
   control: Control;
+  /** The username on the front's top line. */
+  showName: boolean;
+  /** The site on the front's top line. */
+  showSite: boolean;
   sound: boolean;
 }
 
@@ -18,6 +22,8 @@ export const DEFAULTS: Settings = {
   site: "lichess",
   username: "DrNykterstein",
   control: "blitz",
+  showName: true,
+  showSite: true,
   sound: true,
 };
 
@@ -49,6 +55,8 @@ export function readSettings(values: Record<string, unknown> | null | undefined)
     site: readEnum(stored["site"], SITES, DEFAULTS.site),
     username: readUsername(stored["username"], DEFAULTS.username),
     control: readEnum(stored["control"], CONTROLS, DEFAULTS.control),
+    showName: readBoolean(stored["show_name"], DEFAULTS.showName),
+    showSite: readBoolean(stored["show_site"], DEFAULTS.showSite),
     sound: readBoolean(stored["sound"], DEFAULTS.sound),
   };
 }

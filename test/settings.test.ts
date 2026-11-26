@@ -15,6 +15,8 @@ test("settings.ts matches appmeta/settings.json", () => {
   assert.equal(fields.username.max_length, USERNAME_MAX);
   assert.equal(fields.control.default, DEFAULTS.control);
   assert.deepEqual(fields.control.options.map((o: { value: string }) => o.value), CONTROLS);
+  assert.equal(fields.show_name.default, DEFAULTS.showName);
+  assert.equal(fields.show_site.default, DEFAULTS.showSite);
   assert.equal(fields.sound.default, DEFAULTS.sound);
 });
 
@@ -26,11 +28,13 @@ test("labels are printable ASCII, as the bar shows them", () => {
 
 test("stored values are read, bad ones fall back to the defaults", () => {
   assert.deepEqual(readSettings(undefined), DEFAULTS);
-  assert.deepEqual(readSettings({ site: "chesscom", username: "  Hikaru ", control: "rapid", sound: false }), {
+  assert.deepEqual(readSettings({ site: "chesscom", username: "  Hikaru ", control: "rapid", show_name: false, show_site: false, sound: false }), {
     site: "chesscom",
     username: "Hikaru",
     control: "rapid",
+    showName: false,
+    showSite: false,
     sound: false,
   });
-  assert.deepEqual(readSettings({ site: "fics", username: "   ", control: "fast", sound: "yes" }), DEFAULTS);
+  assert.deepEqual(readSettings({ site: "fics", username: "   ", control: "fast", show_name: 1, show_site: "no", sound: "yes" }), DEFAULTS);
 });

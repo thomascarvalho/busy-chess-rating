@@ -103,6 +103,8 @@ function paint(): void {
       shown: perf === undefined ? undefined : live ? countAt(count!, now) : perf.rating,
       delta: seen?.delta,
       counting: live,
+      showName: settings.showName,
+      showSite: settings.showSite,
     }),
   );
 }
